@@ -7,133 +7,168 @@ namespace MauiApp.ViewModels;
 
 public class MainViewModel : INotifyPropertyChanged
 {
-	private string _display = "0";
-	private string _expression ="";
-	private double? _accumulator;
-	private string? _operator;
-	private bool _resetOnNextDigit;
+	private string _inputTemperature ="";
+	private string _fromUnit = "Celsius (°C)";
+	private string _toUnit = "Fahrenheit (°F)";
+	private string _result = "0.00 °F";
+	private string _formulaDetail = "Ingresa un valor y presiona convertir";
 
 	public MainViewModel()
 	{
-		DigitCommand = new Command<string>(OnDigit);
-        OperatorCommand = new Command<string>(OnOperator);
-        EqualsCommand = new Command(OnEquals);
-        ClearCommand = new Command(OnClear);
-        DecimalCommand = new Command(OnDecimal);
-        ToggleSignCommand = new Command(OnToggleSign);
-        PercentCommand = new Command(OnPercent);
-        BackspaceCommand = new Command(OnBackspace);
+		Units =
+		["Celsius (°C)",
+		"Fahrenheit (°F)",
+		"Kelvin (K)"
+		];
+
+		ConvertCommand = new Command(OnConvert);
+		ClearCommand = new Command(OnClear);
+		SwapUnitsCommand = new Command(OnSwapUnits);
+
+
+	}
+	public List<string> Units {get; }
+
+	public string InputTemperature
+	{
+		get => _inputTemperature;
+		set
+		{
+			if(_inputTemperature != value)
+			{
+				_inputTemperature = value;
+				OnPropertyChanged();
+			}
+		}
+	}
+	public string FromUnit
+	{
+		get => _fromUnit;
+		set
+		{
+			if(_fromUnit != value)
+			{
+				_fromUnit = value;
+				OnPropertyChanged();
+			}
+		}
 	}
 
-	public string Display
-    {
-        get => _display;
-        private set { if (_display != value) { _display = value; OnPropertyChanged(); } }
-    }
+	public string ToUnit
+	{
+		get => _toUnit;
+		set
+		{
+			if(_toUnit != value)
+			{
+				_toUnit = value;
+				OnPropertyChanged();
+			}
+		}
+	}
 
-    public string Expression
-    {
-        get => _expression;
-        private set { if (_expression != value) { _expression = value; OnPropertyChanged(); } }
-    }
+	public string Result
+	{
+		get => _result;
+		private set
+		{
+			if(_result != value)
+			{
+				_result = value;
+				OnPropertyChanged();
+			}
+		}
+	}
 
-    public ICommand DigitCommand { get; }
-    public ICommand OperatorCommand { get; }
-    public ICommand EqualsCommand { get; }
-    public ICommand ClearCommand { get; }
-    public ICommand DecimalCommand { get; }
-    public ICommand ToggleSignCommand { get; }
-    public ICommand PercentCommand { get; }
-    public ICommand BackspaceCommand { get; }
+	public string FormulaDetail
+	{
+		get => _formulaDetail;
+		private set
+		{
+			if(_formulaDetail != value)
+			{
+				_formulaDetail = value;
+				OnPropertyChanged();
+			}
+		}
+	}
 
-    private double Current => double.Parse(Display, CultureInfo.InvariantCulture);
+	public ICommand ConvertCommand {get; }
+	public ICommand ClearCommand {get; }
+	public ICommand SwapUnitsCommand {get; }
 
-    private static string Format(double v)
-        => double.IsNaN(v) || double.IsInfinity(v) ? "Error" : v.ToString("G12", CultureInfo.InvariantCulture);
+	private void OnConvert()
+	{
+		var normalized = InputTemperature.Trim().Replace(',','.');
 
-    private void OnDigit(string? d)
-    {
-        if (d is null) return;
-        if (Display == "Error") OnClear();
-        if (_resetOnNextDigit || Display == "0") { Display = d; _resetOnNextDigit = false; }
-        else if (Display.Length < 15) Display += d;
-    }
+		if(!double.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out double value))
+		{
+			Result = "Error";
+			FormulaDetail = "Ingresa un número válido";
+			return;
+		}
+		double celsius = FromUnit switch
+		{
+			"Celsius (°C)" => value,
+			"Fahrenheit (°F)" => (value - 32.0) * 5.0 / 9,
+			"Kelvin (K)" => value - 273.15,
+			_ => value
+		};
 
-    private void OnDecimal()
-    {
-        if (Display == "Error") OnClear();
-        if (_resetOnNextDigit) { Display = "0."; _resetOnNextDigit = false; return; }
-        if (!Display.Contains('.')) Display += ".";
-    }
+		if(celsius < -273.15)
+		{
+			Result = "Error";
+			FormulaDetail = "No puede ser menor al cero absoluto (-273.15 °C)";
+			return;
+		}
 
-    private void OnOperator(string? op)
-    {
-        if (op is null || Display == "Error") return;
-        if (_operator is not null && !_resetOnNextDigit) Compute();
-        else _accumulator = Current;
-        _operator = op;
-        Expression = $"{Format(_accumulator ?? 0)} {op}";
-        _resetOnNextDigit = true;
-    }
+		double converted = ToUnit switch
+		{
+			"Celsius (°C)" => celsius,
+			"Fahrenheit (°F)" => (celsius * 9.0/ 5.0) + 32.0,
+			"Kelvin (K)" => celsius + 273.15,
+			_ => celsius
+		};
 
-    private void OnEquals()
-    {
-        if (_operator is null || _accumulator is null || Display == "Error") return;
-        var left = Format(_accumulator.Value);
-        var right = Display;
-        var op = _operator;
-        Compute();
-        Expression = $"{left} {op} {right} =";
-        _operator = null;
-        _resetOnNextDigit = true;
-    }
-
-    private void Compute()
-    {
-        double a = _accumulator ?? 0, b = Current;
-        double r = _operator switch
-        {
-            "+" => a + b,
-            "-" => a - b,
-            "×" => a * b,
-            "÷" => b == 0 ? double.NaN : a / b,
-            _ => b
+		string symbol = ToUnit switch
+		{
+            "Celsius (°C)" => "°C",
+            "Fahrenheit (°F)" => "°F",
+            "Kelvin (K)" => "K",
+            _ => ""
         };
-        Display = Format(r);
-        _accumulator = double.IsNaN(r) ? null : r;
-    }
 
-    private void OnClear()
-    {
-        Display = "0";
-        Expression = "";
-        _accumulator = null;
-        _operator = null;
-        _resetOnNextDigit = false;
-    }
+		string fromSymbol = FromUnit switch
+		{
+            "Celsius (°C)" => "°C",
+            "Fahrenheit (°F)" => "°F",
+            "Kelvin (K)" => "K",
+            _ => ""
+        };
 
-    private void OnToggleSign()
-    {
-        if (Display == "Error" || Display == "0") return;
-        Display = Display.StartsWith('-') ? Display[1..] : "-" + Display;
-    }
+		Result = $"{converted.ToString("0.##",CultureInfo.InvariantCulture)} {symbol}";
+		FormulaDetail = $"{value.ToString("0.##",CultureInfo.InvariantCulture)} {fromSymbol} equivale a";
 
-    private void OnPercent()
-    {
-        if (Display == "Error") return;
-        Display = Format(Current / 100);
-        _resetOnNextDigit = true;
-    }
+	}
+	private void OnSwapUnits()
+	{
+		(FromUnit, ToUnit) = (ToUnit, FromUnit);
+		if(!string.IsNullOrWhiteSpace(InputTemperature))
+		   OnConvert();
 
-    private void OnBackspace()
-    {
-        if (Display == "Error" || _resetOnNextDigit) return;
-        var s = Display[..^1];
-        Display = s is "" or "-" ? "0" : s;
-    }
+	
+	}
+	private void OnClear()
+	{
+		InputTemperature = "";
+		Result = "0.00";
+		FormulaDetail = "Ingresa un valor y presiona convertir";
 
-    public event PropertyChangedEventHandler? PropertyChanged;
+	}
+	public event PropertyChangedEventHandler? PropertyChanged;
 
-    private void OnPropertyChanged([CallerMemberName] string? name = null)
-        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+	private void OnPropertyChanged([CallerMemberName] string? name = null)
+	=> PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+
+
 }

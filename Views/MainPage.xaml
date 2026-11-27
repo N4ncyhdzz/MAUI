@@ -4,59 +4,94 @@
              xmlns:vm="clr-namespace:MauiApp.ViewModels"
              x:Class="MauiApp.Views.MainPage"
              x:DataType="vm:MainViewModel"
-             Title="Calculadora">
-    <Grid Padding="16" RowSpacing="12" RowDefinitions="*,Auto">
+             Title="Conversor de Temperatura">
+
+    <Grid Padding="16" RowSpacing="16" RowDefinitions="*,Auto">
+
         <VerticalStackLayout Grid.Row="0" VerticalOptions="End" HorizontalOptions="End" Spacing="4">
-            <Label Text="{Binding Expression}" FontSize="20" TextColor="Gray" HorizontalTextAlignment="End" />
-            <Label Text="{Binding Display}" FontSize="56" HorizontalTextAlignment="End"
-                   LineBreakMode="TailTruncation" MaxLines="1" />
+            <Label Text="{Binding FormulaDetail}" 
+                FontSize="18" 
+                TextColor="Gray" 
+                HorizontalTextAlignment="End" />
+            <Label Text="{Binding Result}" 
+                FontSize="52" 
+                HorizontalTextAlignment="End"
+                LineBreakMode="TailTruncation" 
+                MaxLines="1" />
         </VerticalStackLayout>
-        <Grid Grid.Row="1" RowSpacing="8" ColumnSpacing="8"
-              RowDefinitions="72,72,72,72,72" ColumnDefinitions="*,*,*,*">
-            <Button Grid.Row="0" Grid.Column="0" Text="C" Command="{Binding ClearCommand}"
-                    BackgroundColor="#D4D4D2" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="0" Grid.Column="1" Text="⌫" Command="{Binding BackspaceCommand}"
-                    BackgroundColor="#D4D4D2" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="0" Grid.Column="2" Text="%" Command="{Binding PercentCommand}"
-                    BackgroundColor="#D4D4D2" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="0" Grid.Column="3" Text="÷" Command="{Binding OperatorCommand}" CommandParameter="÷"
-                    BackgroundColor="#FF9500" TextColor="White" FontSize="26" CornerRadius="12" />
 
-            <Button Grid.Row="1" Grid.Column="0" Text="7" Command="{Binding DigitCommand}" CommandParameter="7"
-                    BackgroundColor="#E8E8E6" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="1" Grid.Column="1" Text="8" Command="{Binding DigitCommand}" CommandParameter="8"
-                    BackgroundColor="#E8E8E6" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="1" Grid.Column="2" Text="9" Command="{Binding DigitCommand}" CommandParameter="9"
-                    BackgroundColor="#E8E8E6" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="1" Grid.Column="3" Text="×" Command="{Binding OperatorCommand}" CommandParameter="×"
-                    BackgroundColor="#FF9500" TextColor="White" FontSize="26" CornerRadius="12" />
+        <Grid Grid.Row="1" RowSpacing="12" ColumnSpacing="8"
+              RowDefinitions="Auto,Auto,56" 
+              ColumnDefinitions="*,Auto,*">
 
-            <Button Grid.Row="2" Grid.Column="0" Text="4" Command="{Binding DigitCommand}" CommandParameter="4"
-                    BackgroundColor="#E8E8E6" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="2" Grid.Column="1" Text="5" Command="{Binding DigitCommand}" CommandParameter="5"
-                    BackgroundColor="#E8E8E6" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="2" Grid.Column="2" Text="6" Command="{Binding DigitCommand}" CommandParameter="6"
-                    BackgroundColor="#E8E8E6" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="2" Grid.Column="3" Text="-" Command="{Binding OperatorCommand}" CommandParameter="-"
-                    BackgroundColor="#FF9500" TextColor="White" FontSize="26" CornerRadius="12" />
+            <Border Grid.Row="0" Grid.ColumnSpan="3"
+                    BackgroundColor="#E8E8E6"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="12,4">
+                <Entry Text ="{Binding InputTemperature}"
+                    Placeholder="Escribe la temperatura (ej. 25 o -67)"
+                    PlaceholderColor="Gray"
+                    TextColor="Black"
+                    Keyboard="Numeric"
+                    FontSize="20"
+                    ClearButtonVisibility="WhileEditing" />
+            </Border>
 
-            <Button Grid.Row="3" Grid.Column="0" Text="1" Command="{Binding DigitCommand}" CommandParameter="1"
-                    BackgroundColor="#E8E8E6" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="3" Grid.Column="1" Text="2" Command="{Binding DigitCommand}" CommandParameter="2"
-                    BackgroundColor="#E8E8E6" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="3" Grid.Column="2" Text="3" Command="{Binding DigitCommand}" CommandParameter="3"
-                    BackgroundColor="#E8E8E6" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="3" Grid.Column="3" Text="+" Command="{Binding OperatorCommand}" CommandParameter="+"
-                    BackgroundColor="#FF9500" TextColor="White" FontSize="26" CornerRadius="12" />
+            <Border Grid.Row="1" Grid.Column="0"
+                    BackgroundColor="#E8E8E6"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="8,2">
+                <Picker Title="De"
+                        ItemsSource="{Binding Units}"
+                        SelectedItem="{Binding FromUnit}"
+                        TextColor="Black"
+                        TitleColor="Gray"
+                        FontSize="16" />
+            </Border>
 
-            <Button Grid.Row="4" Grid.Column="0" Text="±" Command="{Binding ToggleSignCommand}"
-                    BackgroundColor="#D4D4D2" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="4" Grid.Column="1" Text="0" Command="{Binding DigitCommand}" CommandParameter="0"
-                    BackgroundColor="#E8E8E6" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="4" Grid.Column="2" Text="." Command="{Binding DecimalCommand}"
-                    BackgroundColor="#E8E8E6" TextColor="Black" FontSize="26" CornerRadius="12" />
-            <Button Grid.Row="4" Grid.Column="3" Text="=" Command="{Binding EqualsCommand}"
-                    BackgroundColor="#FF9500" TextColor="White" FontSize="26" CornerRadius="12" />
+            <Button Grid.Row="1" Grid.Column="1"
+                    Text="⇄"
+                    Command="{Binding SwapUnitsCommand}"
+                    BackgroundColor="#D4D4D2"
+                    TextColor="Black"
+                    FontSize="22"
+                    CornerRadius="12"
+                    WidthRequest="52" />
+
+            <!-- Selector Unidad Destino ("A") -->
+            <Border Grid.Row="1" Grid.Column="2"
+                    BackgroundColor="#E8E8E6"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="8,2">
+                <Picker Title="A"
+                        ItemsSource="{Binding Units}"
+                        SelectedItem="{Binding ToUnit}"
+                        TextColor="Black"
+                        TitleColor="Gray"
+                        FontSize="16" />
+            </Border>
+
+            <!-- Botón Limpiar -->
+            <Button Grid.Row="2" Grid.Column="0"
+                    Text="Limpiar"
+                    Command="{Binding ClearCommand}"
+                    BackgroundColor="#D4D4D2"
+                    TextColor="Black"
+                    FontSize="20"
+                    CornerRadius="12" />
+
+            <!-- Botón Convertir -->
+            <Button Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
+                    Text="Convertir"
+                    Command="{Binding ConvertCommand}"
+                    BackgroundColor="#FFEB99C9"
+                    TextColor="White"
+                    FontSize="20"
+                    CornerRadius="12" />
+
         </Grid>
     </Grid>
 </ContentPage>
