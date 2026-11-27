@@ -1,31 +1,38 @@
 {
   "format": 1,
   "restore": {
-    "/home/jmota/app/maui/MauiApp/MauiApp.csproj": {}
+    "C:\\Users\\nancy\\maui\\MauiApp.csproj": {}
   },
   "projects": {
-    "/home/jmota/app/maui/MauiApp/MauiApp.csproj": {
+    "C:\\Users\\nancy\\maui\\MauiApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/jmota/app/maui/MauiApp/MauiApp.csproj",
+        "projectUniqueName": "C:\\Users\\nancy\\maui\\MauiApp.csproj",
         "projectName": "MauiApp",
-        "projectPath": "/home/jmota/app/maui/MauiApp/MauiApp.csproj",
-        "packagesPath": "/home/jmota/.nuget/packages/",
-        "outputPath": "/home/jmota/app/maui/MauiApp/obj/",
+        "projectPath": "C:\\Users\\nancy\\maui\\MauiApp.csproj",
+        "packagesPath": "C:\\Users\\nancy\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\nancy\\maui\\obj\\",
         "projectStyle": "PackageReference",
         "crossTargeting": true,
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "/home/jmota/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\nancy\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net10.0-android"
         ],
         "sources": {
-          "/usr/lib/dotnet/library-packs": {},
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
-          "net10.0-android36.0": {
+          "net10.0-android": {
+            "framework": "net10.0-android36.0",
             "targetAlias": "net10.0-android",
             "projectReferences": {}
           }
@@ -40,10 +47,11 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
-        "net10.0-android36.0": {
+        "net10.0-android": {
+          "framework": "net10.0-android36.0",
           "targetAlias": "net10.0-android",
           "dependencies": {
             "Microsoft.Extensions.Logging.Debug": {
@@ -57,7 +65,7 @@
             "Microsoft.NET.ILLink.Tasks": {
               "suppressParent": "All",
               "target": "Package",
-              "version": "[10.0.15, )",
+              "version": "[10.0.12, )",
               "autoReferenced": true
             }
           },
@@ -72,6 +80,12 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[10.0.15, 10.0.15]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.Android": {
               "privateAssets": "all"
@@ -83,7 +97,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
