@@ -8,6 +8,9 @@
                <Label Text="Pide tu pizza" FontSize="26"
                 HorizontalOptions = "Center"/>
 
+                <Label Text="Nombre: " FontAttributes="Bold"/>  
+                <Entry x:Name="txtNombre" Placeholder="Escribe tu nombre aquí"/>
+
                 <Label Text="Tamaño:" FontAttributes="Bold"/>
                 <RadioButton x:Name="rdbChica" Content="Chica"
                     GroupName="Tamaño"/>    
@@ -17,20 +20,56 @@
                     GroupName="Tamaño"/>
 
                 <Label Text="Ingredientes:" FontAttributes="Bold"/>
-                <HorizontalStackLayout>
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="5">
+
+                
+
+
+ <!-- Izquierda -->
+                <HorizontalStackLayout Grid.Row="0" Grid.Column="0">
                     <CheckBox x:Name="chkJamon"/> 
                     <Label Text="Jamon" VerticalOptions="Center"/>
                 </HorizontalStackLayout> 
-                <HorizontalStackLayout>
-                    <CheckBox x:Name="chkPepperoni"/>  
+                <HorizontalStackLayout Grid.Row="1" Grid.Column="0">
+                    <CheckBox x:Name="chkPepperoni"/> 
                     <Label Text="Pepperoni" VerticalOptions="Center"/>    
                 </HorizontalStackLayout>
-                <HorizontalStackLayout>
+                <HorizontalStackLayout Grid.Row="2" Grid.Column="0">
                     <CheckBox x:Name="chkChampinones"/>
                     <Label Text="Champiñones" VerticalOptions="Center"/>
                 </HorizontalStackLayout>
 
-                <Button Text="Ordenar"/>
+                <HorizontalStackLayout Grid.Row="0" Grid.Column="1">
+                    <CheckBox x:Name="chkPina"/> 
+                    <Label Text="Piña" VerticalOptions="Center"/>
+                </HorizontalStackLayout> 
+                <HorizontalStackLayout Grid.Row="1" Grid.Column="1">
+                    <CheckBox x:Name="chkTocino"/>  
+                    <Label Text="Tocino" VerticalOptions="Center"/>    
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Grid.Row="2" Grid.Column="1">
+                    <CheckBox x:Name="chkAceitunas"/>
+                    <Label Text="Aceitunas" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                </Grid>
+
+                <Picker x:Name="pckEntrega" Title="Tipo de entrega">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Restaurante</x:String>
+                            <x:String>A domicilio</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                    <Button Text="Ordenar" Clicked="OnOrdenar"/>
+                    <Button Text="Limpiar" Clicked="OnReset" Background="Gray"/>
+                </HorizontalStackLayout>
+
+
                 <Label x:Name="lblResumen" FontSize="18"/>
                 </VerticalStackLayout>     
         </ScrollView>
