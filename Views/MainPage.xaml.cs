@@ -4,9 +4,19 @@ namespace MauiApp.Views;
 
 public partial class MainPage : ContentPage
 {
-	public MainPage(MainViewModel viewModel)
+	public MainPage() => InitializeComponent();
+	
+	void OnSaludar(object sender, EventArgs e)
 	{
-		InitializeComponent();
-		BindingContext = new MainViewModel();
+		if(string.IsNullOrWhiteSpace(txtNombre.Text))
+		{
+			lblResultado.Text = "Escriba su nombre";
+
+		} else
+		{
+			lblResultado.Text = $"Hola {txtNombre.Text.Trim()}";
+		}
+
 	}
+	
 }
